@@ -1,0 +1,62 @@
+@model StudentManagementSystem.Models.Student
+
+@{
+    ViewBag.Title = "Edit Student";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 style="margin-bottom:24px;">✏️ Edit Student</h2>
+
+<div style="background:white;padding:30px;border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);max-width:600px;">
+
+    @using (Html.BeginForm("Edit", "Student", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.StudentId) @* ← Important! Keeps the ID when submitting *@
+
+        <div style="margin-bottom:18px;">
+            @Html.LabelFor(m => m.Name, new { style = "display:block;font-weight:600;margin-bottom:6px;" })
+            @Html.TextBoxFor(m => m.Name, new { style = "width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:14px;" })
+            <span style="color:red;font-size:13px;">@Html.ValidationMessageFor(m => m.Name)</span>
+        </div>
+
+        <div style="margin-bottom:18px;">
+            @Html.LabelFor(m => m.Email, new { style = "display:block;font-weight:600;margin-bottom:6px;" })
+            @Html.TextBoxFor(m => m.Email, new { style = "width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:14px;" })
+            <span style="color:red;font-size:13px;">@Html.ValidationMessageFor(m => m.Email)</span>
+        </div>
+
+        <div style="margin-bottom:18px;">
+            @Html.LabelFor(m => m.Phone, new { style = "display:block;font-weight:600;margin-bottom:6px;" })
+            @Html.TextBoxFor(m => m.Phone, new { style = "width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:14px;" })
+            <span style="color:red;font-size:13px;">@Html.ValidationMessageFor(m => m.Phone)</span>
+        </div>
+
+        <div style="margin-bottom:18px;">
+            @Html.LabelFor(m => m.Course, new { style = "display:block;font-weight:600;margin-bottom:6px;" })
+            @Html.TextBoxFor(m => m.Course, new { style = "width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:14px;" })
+            <span style="color:red;font-size:13px;">@Html.ValidationMessageFor(m => m.Course)</span>
+        </div>
+
+        <div style="margin-bottom:24px;">
+            @Html.LabelFor(m => m.EnrollmentDate, new { style = "display:block;font-weight:600;margin-bottom:6px;" })
+            @Html.TextBoxFor(m => m.EnrollmentDate, "{0:yyyy-MM-dd}", new { type = "date", style = "width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:14px;" })
+            <span style="color:red;font-size:13px;">@Html.ValidationMessageFor(m => m.EnrollmentDate)</span>
+        </div>
+
+        <div style="display:flex;gap:12px;">
+            <button type="submit"
+                    style="background:#f57c00;color:white;padding:12px 28px;
+                           border:none;border-radius:6px;font-size:15px;
+                           font-weight:600;cursor:pointer;">
+                🔄 Update Student
+            </button>
+            <a href="@Url.Action("Index")"
+               style="padding:12px 28px;border:1px solid #ccc;border-radius:6px;
+                      text-decoration:none;color:#333;font-size:15px;">
+                Cancel
+            </a>
+        </div>
+    }
+</div>
